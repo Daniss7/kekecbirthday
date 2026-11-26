@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Background terkunci penuh satu layar -->
+    <div class="background-locked"></div>
+
+    <!-- Musik Latar Berputar Terus (Kecuali di Slide Video Ucapan) -->
+    <audio id="musikLatar" loop preload="auto">
+        <source src="musikk.mp3" type="audio/mpeg">
+        Browser Anda tidak mendukung pemutar audio.
+    </audio>
+
+    <!-- Container Utama -->
+    <main class="container">
+        
+        <!-- SLIDE 1 -->
+        <section id="slide1" class="slide active">
+            <!-- Kiri Atas -->
+            <img src="balon.png" alt="Balon" class="elemen balon fade-up">
+            
+            <!-- Kiri Bawah -->
+            <img src="anak.png" alt="Anak" class="elemen anak fade-up">
+            
+            <!-- Tengah (Ucapan & Nama) -->
+            <div class="tengah-wrapper">
+                <img src="ucapan.png" alt="Happy Birthday" class="elemen ucapan fade-up">
+                <img src="nama.png" alt="Nama" class="elemen nama fade-up">
+            </div>
+
+            <!-- Kanan -->
+            <img src="kue.png" alt="Kue Ulang Tahun" class="elemen kue fade-up">
+
+            <!-- Tengah Bawah (Tombol Next) -->
+            <img src="next.png" alt="Lanjut" id="btnNext" class="elemen next fade-up">
+        </section>
+
+        <!-- SLIDE 2 -->
+        <section id="slide2" class="slide">
+            <!-- Kiri Atas (masuk dari kiri) -->
+            <img src="kekes.png" alt="Kekes" class="elemen kekes fade-dir" data-dir="left">
+
+            <!-- Kanan Atas (masuk dari kanan) -->
+            <img src="date.png" alt="Tanggal" class="elemen date fade-dir" data-dir="right">
+
+            <!-- Tengah: Kalender & Tulisan di bawahnya -->
+            <img src="kalender.png" alt="Kalender" class="elemen kalender fade-dir" data-dir="bottom">
+            <img src="tulisan.png" alt="Today It's Your Day" class="elemen tulisan fade-dir" data-dir="bottom">
+
+            <!-- Kanan (Balon masuk dari kanan) -->
+            <img src="balloon.png" alt="Balon" class="elemen balloon fade-dir" data-dir="right">
+
+            <!-- Tengah Bawah (Tombol Next ke slide selanjutnya) -->
+            <img src="next.png" alt="Lanjut" id="btnNext2" class="elemen next-s2 fade-dir" data-dir="bottom">
+        </section>
+
+        <!-- SLIDE 3 (MENU PILIHAN) -->
+        <section id="slide3" class="slide">
+            <img src="pilihkata.png" alt="Pilih Satu Satu Yaa" class="elemen pilihkata fade-only">
+
+            <img src="surat.png" alt="Surat Ucapan" id="btnSurat" class="elemen kotak-surat fade-only">
+            <img src="fotos.png" alt="Kumpulan Foto" id="btnFoto" class="elemen kotak-fotos fade-only">
+            <img src="video.png" alt="Kumpulan Video" id="btnVideo" class="elemen kotak-video fade-only">
+        </section>
+
+        <!-- SLIDE TUJUAN 1: SURAT UCAPAN -->
+        <section id="slide-surat" class="slide">
+            <img src="back.png" alt="Kembali ke Menu" id="btnBackSurat" class="elemen tombol-back fade-only">
+        </section>
+
+        <!-- SLIDE TUJUAN 2: KUMPULAN FOTO -->
+        <section id="slide-foto" class="slide">
+            <img src="back.png" alt="Kembali ke Menu" id="btnBackFoto" class="elemen tombol-back-foto fade-only">
+        </section>
+
+        <!-- SLIDE TUJUAN 3: VIDEO UCAPAN -->
+        <section id="slide-video" class="slide">
+            <!-- Video Portrait 9:16 (Diputar manual dengan controls) -->
+            <video id="vidUcapan" class="elemen video-ucapan fade-only" controls playsinline preload="metadata">
+                <source src="viducapan.mp4" type="video/mp4">
+                Browser Anda tidak mendukung pemutar video.
+            </video>
+
+            <!-- Tombol Back ke Slide 3 -->
+            <img src="back.png" alt="Kembali ke Menu" id="btnBackVideo" class="elemen tombol-back-video fade-only">
+
+            <!-- Tombol Next ke Slide Penutup -->
+            <img src="nextt.png" alt="Lanjut ke Penutup" id="btnNextPenutup" class="elemen tombol-next-video fade-only">
+        </section>
+
+        <!-- SLIDE PENUTUP (SLIDE TERAKHIR) -->
+        <section id="slide-penutup" class="slide">
+            <!-- Kotak Teks Ucapan Panjang yang Bisa Di-scroll (Posisi Sesuai Area Hijau) -->
+            <div class="kotak-ucapan-penutup fade-only">
+                <p>Dear Kekecc♡,</p>
+
+                <p>Happy birthdayy! Hari ini aku mau bilang timakacii karena kamu udah lahir ke dunia akuu🫶🏻. Semoga di umur kamu yang 18 inii, kamu selalu sehatt, bahagiaa, dan dikelilingi orang-orang yang tulus dan sayang sama kamu termasukk akuu jugaa hehehe. May every day feel a little lighter than the last one.</p>
+
+                <p>Aku harap semua hal yang kamu usahain pelan-pelan jadi nyata. Kalau lagi capek, it' s okay to rest. Kamu nggaa harus kuat setiap saatt, ingett ada aku jugaa, dan kamu udah melakukan yang terbaik buat semua ituu.</p>
+
+                <p>Semoga tahun inii penuh dengan hal-hal kecil yang bikin kamu senyum kayaa minumann favoritt, lagu favorit, dan kabar baik yang datang tanpa diduga. You deserve all of it, and more</p>
+
+                <p>Aku tau nggaa semua hari itu gampang. Ada hari yang rasanya berat bangettt, ada hari yang bikin kamu ragu sama diri sendiri. Tapi look at how far you' ve come. Kamu udah ngelewatin banyak hal, dan kamu masii di sini, masii berusaha, masii baik hati. That' s something to be proud of. Di umur yang baru ini,i semoga kamu lebii berani buat mulai hal-hal yang kamu pengenin, lebih sayang sama diri sendirii, dan lebih sering bilang "aku pantess ngerasain semua kebahagiaan" tanpa merasa bersalah. Semoga rezekii kekecc lancar, dimudahkan, dan hatii mungiell kekecc selalu tenangg. Dan kalau suatu hari kamu merasa sendirian, inget aja: ada yang diam-diam doain kamu, ada yang selalu seneng lihat kamu bahagia. So keep going, okay?</p>
+
+                <p>Kalo diliat, website ini engga sebagus banyaknya website diluar sana, engga mahal, engga semenarik itu juga, namunn lewat website yang sederhana yang aku buat inii, aku sampaikan semua doa dan ucapan di hari yang spesial ini</p>
+
+                <p>Thank you for being you. Jangan pernah sibuk ngelihat kekurangan yang ada di diri kamu, karna semua manusia pasti selalu ada kurangnya, kita cuma harus cari orang yang bisa terima kekurang kekurangan itu, contohnya ada aku disini.</p>
+
+                <p class="penutup-ttd">With, Love<br>- daniss</p>
+            </div>
+
+            <!-- Tombol Back ke Slide 1 (Kanan Bawah) -->
+            <img src="back.png" alt="Kembali ke Slide Awal" id="btnBackAwal" class="elemen tombol-back-penutup fade-only">
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

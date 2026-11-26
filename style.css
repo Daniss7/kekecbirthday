@@ -1,0 +1,646 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body,
+html {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden; /* Mencegah scrollbar muncul */
+  font-family: sans-serif;
+}
+
+/* Background Terkunci */
+.background-locked {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-image: url("background.jpeg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: -1; /* Selalu di belakang semua elemen */
+}
+
+/* Pengaturan Slide */
+.container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.slide {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: none;
+}
+
+.slide.active {
+  display: block;
+}
+
+/* Posisi Elemen Slide 1 (Disesuaikan dengan foto) */
+.elemen {
+  position: absolute;
+  user-select: none;
+}
+
+/* 1. Balon Kiri Atas */
+.balon {
+  top: 2%;
+  left: -14%;
+  width: 820px; /* Ukuran responsif mengikuti lebar layar laptop */
+  max-width: 1000px;
+}
+
+/* 2. Anak Kiri Bawah */
+.anak {
+  bottom: -3%;
+  left: -16%;
+  width: 800px;
+  max-width: 1000px;
+}
+
+/* 3. Kue Kanan */
+.kue {
+  top: 50%;
+  right: -1%;
+  transform: translateY(-50%);
+  width: 700px;
+  max-width: 1000px;
+}
+
+.ucapan {
+  top: 5%;
+  left: 17%;
+  width: 1300px;
+  max-width: 1300px;
+}
+
+.nama {
+  top: 30%;
+  left: 18%;
+  width: 1200px;
+  max-width: 1200px;
+}
+
+/* 6. Tombol Next Tengah Bawah */
+.next {
+  bottom: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 300px;
+  max-width: 700px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.next:hover {
+  transform: translateX(-50%) scale(1.1);
+}
+
+/* =========================================
+   ANIMASI MASUK (MEMUDAR DARI BAWAH LAMBAT)
+   ========================================= */
+.fade-up {
+  opacity: 0;
+  transform: translateY(45px);
+  transition:
+    opacity 1.8s ease-out,
+    transform 1.8s ease-out;
+}
+
+/* Penyesuaian khusus elemen yang sudah memiliki translate bawaan */
+.kue.fade-up {
+  transform: translateY(calc(-50% + 45px));
+}
+
+.next.fade-up {
+  transform: translate(-50%, 45px);
+}
+
+/* State saat animasi aktif */
+.fade-up.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.kue.fade-up.show {
+  transform: translateY(-50%);
+}
+
+.next.fade-up.show {
+  transform: translate(-50%, 0);
+}
+
+/* Gaya Tambahan untuk Slide 2 */
+.konten-slide2 {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 40px 60px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.konten-slide2.fade-up {
+  transform: translate(-50%, calc(-50% + 45px));
+}
+
+.konten-slide2.fade-up.show {
+  transform: translate(-50%, -50%);
+}
+
+.btn-kembali {
+  margin-top: 20px;
+  padding: 10px 24px;
+  font-size: 16px;
+  border: none;
+  border-radius: 25px;
+  background-color: #f3a6b2;
+  color: white;
+  cursor: pointer;
+}
+
+/* =========================================
+   POSISI ELEMEN SLIDE 2 (SESUAI FOTO)
+   ========================================= */
+.kekes {
+  top: 0%;
+  left: -10%;
+  width: 900px;
+  max-width: 1300px;
+}
+
+.date {
+  top: 0%;
+  left: 83%;
+  width: 300px;
+  max-width: 1300px;
+}
+
+.tengah-slide2 {
+  position: absolute;
+  top: 47%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 48vw;
+  max-width: 720px;
+}
+
+.kalender {
+  top: -10%;
+  left: 10%;
+  width: 1400px;
+  max-width: 1400px;
+}
+
+.tulisan {
+  top: 55%;
+  left: 30%;
+  width: 100%;
+  max-width: 800px;
+}
+
+.balloon {
+  top: 35%;
+  left: 65%;
+  width: 900px;
+  max-width: 1300px;
+}
+
+.next-s2 {
+  bottom: -2%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 300px;
+  max-width: 700px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.next-s2:hover {
+  transform: translate(-50%, 0) scale(1.1);
+}
+
+/* =========================================
+   ANIMASI MASUK LAMBAT DARI KIRI, KANAN, BAWAH
+   ========================================= */
+.fade-dir {
+  opacity: 0;
+  transition:
+    opacity 2s ease-out,
+    transform 2s ease-out;
+  will-change: opacity, transform;
+}
+
+/* Posisi awal sebelum muncul */
+.fade-dir[data-dir="left"] {
+  transform: translateX(-60px);
+}
+
+.fade-dir[data-dir="right"] {
+  transform: translateX(60px);
+}
+
+.fade-dir[data-dir="bottom"] {
+  transform: translateY(55px);
+}
+
+/* Khusus tombol next-s2 yang berada di tengah horizontal */
+.next-s2.fade-dir[data-dir="bottom"] {
+  transform: translate(-50%, 55px);
+}
+
+/* Kondisi aktif setelah memudar masuk */
+.fade-dir.show {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+.next-s2.fade-dir.show {
+  transform: translate(-50%, 0);
+}
+
+/* Gaya sederhana Slide 3 */
+.konten-slide3 {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  background: rgba(255, 255, 255, 0.88);
+  padding: 40px 60px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* =========================================
+   BACKGROUND SLIDE 3 (TETAP MENGUNCI)
+   ========================================= */
+body.bg-slide3 .background-locked {
+  background-image: url("background2.png");
+}
+
+/* =========================================
+   POSISI ELEMEN SLIDE 3 (SESUAI FOTO)
+   ========================================= */
+.pilihkata {
+  top: -2%;
+  left: 55%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 1200px;
+}
+
+/* =========================================
+   ATUR UKURAN & POSISI 1 PER 1 (SLIDE 3)
+   ========================================= */
+.kotak-surat {
+  top: 25%;
+  left: 8%;
+  width: 100%;
+  max-width: 440px;
+  cursor: pointer;
+  transition:
+    transform 0.3s ease,
+    filter 0.3s ease;
+}
+
+.kotak-fotos {
+  top: 20%;
+  left: 37%;
+  width: 100%;
+  max-width: 500px;
+  cursor: pointer;
+  transition:
+    transform 0.3s ease,
+    filter 0.3s ease;
+}
+
+.kotak-video {
+  top: 20%;
+  left: 70%;
+  width: 100%;
+  max-width: 500px;
+  cursor: pointer;
+  transition:
+    transform 0.3s ease,
+    filter 0.3s ease;
+}
+
+.kotak-surat:hover,
+.kotak-fotos:hover,
+.kotak-video:hover {
+  transform: scale(1.06);
+  filter: brightness(1.03);
+}
+
+/* =========================================
+   EFEK MEMUDAR HALUS (FADE IN)
+   ========================================= */
+.fade-only {
+  opacity: 0;
+  transition: opacity 1.8s ease-in-out;
+  will-change: opacity;
+}
+
+.fade-only.show {
+  opacity: 1;
+}
+
+/* =========================================
+   HALAMAN TUJUAN (FOTO & VIDEO)
+   ========================================= */
+.halaman-konten {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 75vw;
+  max-width: 850px;
+  max-height: 75vh;
+  overflow-y: auto;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 36px 48px;
+  border-radius: 24px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+}
+
+.halaman-konten h2 {
+  margin-bottom: 14px;
+  font-size: 28px;
+}
+
+.halaman-konten p {
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   BACKGROUND SLIDE SURAT (TETAP MENGUNCI)
+   ========================================= */
+body.bg-slide-surat .background-locked {
+    background-image: url('background4.png');
+}
+
+/* =========================================
+   TOMBOL BACK DI SLIDE SURAT + EFEK MEMUDAR
+   ========================================= */
+.tombol-back {
+    bottom: 5%;
+    left: 2.5%;
+    width: 13vw;
+    max-width: 190px;
+    cursor: pointer;
+    /* Gabungkan transisi opacity (dari fade-only) dan transform/filter (saat hover) */
+    transition: opacity 1.8s ease-in-out, transform 0.3s ease, filter 0.3s ease;
+}
+
+.tombol-back.fade-only {
+    opacity: 0;
+}
+
+.tombol-back.fade-only.show {
+    opacity: 1;
+}
+
+.tombol-back.fade-only.show:hover {
+    transform: scale(1.06);
+    filter: brightness(1.03);
+}
+
+.tombol-back:hover {
+    transform: scale(1.06);
+    filter: brightness(1.03);
+}
+
+/* =========================================
+   BACKGROUND SLIDE FOTO (TETAP MENGUNCI)
+   ========================================= */
+body.bg-slide-foto .background-locked {
+    background-image: url('background5.png');
+}
+
+/* =========================================
+   TOMBOL BACK DI SLIDE FOTO + EFEK MEMUDAR
+   ========================================= */
+.tombol-back-foto {
+    top: 6%;
+    left: 2.5%;
+    width: 13vw;
+    max-width: 190px;
+    cursor: pointer;
+    transition: opacity 1.8s ease-in-out, transform 0.3s ease, filter 0.3s ease;
+}
+
+.tombol-back-foto.fade-only {
+    opacity: 0;
+}
+
+.tombol-back-foto.fade-only.show {
+    opacity: 1;
+}
+
+.tombol-back-foto.fade-only.show:hover {
+    transform: scale(1.06);
+    filter: brightness(1.03);
+}
+
+/* =========================================
+   BACKGROUND SLIDE VIDEO (TETAP MENGUNCI)
+   ========================================= */
+body.bg-slide-video .background-locked {
+    background-image: url('background6.png');
+}
+
+/* =========================================
+   POSISI & UKURAN 1 PER 1 DI SLIDE VIDEO
+   ========================================= */
+/* Video Portrait 9:16 di Sebelah Kiri */
+.video-ucapan {
+    top: 8%;
+    left: 15.5%;
+    height: 84vh;
+    aspect-ratio: 9 / 16;
+    object-fit: cover;
+    border-radius: 6px;
+    background-color: #000;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    transition: opacity 1.8s ease-in-out;
+}
+
+/* Tombol Back di Kanan Bawah (Sebelah Kiri dari Next) */
+.tombol-back-video {
+    top: 74%;
+    left: 52%;
+    width: 14vw;
+    max-width: 210px;
+    cursor: pointer;
+    transition: opacity 1.8s ease-in-out, transform 0.3s ease, filter 0.3s ease;
+}
+
+/* Tombol Nextt di Kanan Bawah (Sebelah Kanan dari Back) */
+.tombol-next-video {
+    top: 74%;
+    left: 70%;
+    width: 14vw;
+    max-width: 210px;
+    cursor: pointer;
+    transition: opacity 1.8s ease-in-out, transform 0.3s ease, filter 0.3s ease;
+}
+
+/* Efek Masuk Memudar (Fade In) */
+.video-ucapan.fade-only,
+.tombol-back-video.fade-only,
+.tombol-next-video.fade-only {
+    opacity: 0;
+}
+
+.video-ucapan.fade-only.show,
+.tombol-back-video.fade-only.show,
+.tombol-next-video.fade-only.show {
+    opacity: 1;
+}
+
+/* Efek Hover untuk Tombol Back & Nextt */
+.tombol-back-video.fade-only.show:hover,
+.tombol-next-video.fade-only.show:hover {
+    transform: scale(1.06);
+    filter: brightness(1.03);
+}
+
+/* =========================================
+   BACKGROUND SLIDE PENUTUP (DIGESER AGAK KE BAWAH)
+   ========================================= */
+body.bg-slide-penutup .background-locked {
+    background-image: url('lastt.png');
+    background-size: cover;
+    background-position: center 22%;
+}
+
+/* =========================================
+   KOTAK TEKS LEBIH BESAR & SCROLL LEBIH PANJANG
+   ========================================= */
+.kotak-ucapan-penutup {
+    position: absolute;
+    top: 9%;
+    left: 73.5%;
+    transform: translateX(-50%);
+    width: 45vw;
+    max-width: 660px;
+    height: 64vh;
+    overflow-y: auto;
+    padding: 18px 26px 24px 20px;
+    color: #263628;
+    font-family: 'Patrick Hand', 'Comic Sans MS', 'Bradley Hand', cursive, sans-serif;
+    font-size: clamp(20px, 1.85vw, 27px);
+    line-height: 1.72;
+    letter-spacing: 0.25px;
+    text-align: justify;
+    text-justify: inter-word;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(38, 54, 40, 0.35) transparent;
+    transition: opacity 1.8s ease-in-out;
+}
+
+.kotak-ucapan-penutup p {
+    margin-bottom: 18px;
+}
+
+.kotak-ucapan-penutup p:first-child {
+    text-align: left;
+    font-size: 1.15em;
+    font-weight: 600;
+}
+
+.kotak-ucapan-penutup p:last-child {
+    margin-bottom: 0;
+}
+
+.kotak-ucapan-penutup .penutup-ttd {
+    margin-top: 20px;
+    text-align: left;
+    font-weight: 600;
+}
+
+.kotak-ucapan-penutup p:first-child {
+    text-align: left;
+    font-size: 1.15em;
+    font-weight: 600;
+}
+
+.kotak-ucapan-penutup p:last-child {
+    margin-bottom: 0;
+}
+
+.kotak-ucapan-penutup .penutup-ttd {
+    margin-top: 16px;
+    text-align: left;
+    font-weight: 600;
+}
+
+.kotak-ucapan-penutup p:last-child {
+    margin-bottom: 0;
+}
+
+.kotak-ucapan-penutup .penutup-ttd {
+    margin-top: 16px;
+    font-weight: 600;
+}
+
+/* Scrollbar halus untuk Chrome / Edge */
+.kotak-ucapan-penutup::-webkit-scrollbar {
+    width: 6px;
+}
+
+.kotak-ucapan-penutup::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.kotak-ucapan-penutup::-webkit-scrollbar-thumb {
+    background-color: rgba(36, 51, 38, 0.3);
+    border-radius: 999px;
+}
+
+/* =========================================
+   TOMBOL BACK DI SLIDE PENUTUP (KE SLIDE 1)
+   ========================================= */
+.tombol-back-penutup {
+    bottom: -6%;
+    right: 4%;
+    width: 14vw;
+    max-width: 210px;
+    cursor: pointer;
+    transition: opacity 1.8s ease-in-out, transform 0.3s ease, filter 0.3s ease;
+}
+
+/* Efek Masuk Memudar (Fade In) */
+.kotak-ucapan-penutup.fade-only,
+.tombol-back-penutup.fade-only {
+    opacity: 0;
+}
+
+.kotak-ucapan-penutup.fade-only.show,
+.tombol-back-penutup.fade-only.show {
+    opacity: 1;
+}
+
+.tombol-back-penutup.fade-only.show:hover {
+    transform: scale(1.06);
+    filter: brightness(1.03);
+}
